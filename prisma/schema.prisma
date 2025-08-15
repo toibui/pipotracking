@@ -1,0 +1,15 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL") // Lấy từ biến môi trường
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Machine {
+  id                   Int      @id @default(autoincrement())
+  model                String
+  groupTest            String
+  type                 String
+}
